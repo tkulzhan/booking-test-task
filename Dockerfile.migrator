@@ -1,0 +1,11 @@
+FROM node:20-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y postgresql-client && rm -rf /var/lib/apt/lists/*
+
+COPY src/migrations ./migrations
+COPY run-migrations.sh ./run-migrations.sh
+RUN chmod +x run-migrations.sh
+
+ENTRYPOINT ["./run-migrations.sh"]
